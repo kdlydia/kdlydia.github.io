@@ -41,12 +41,10 @@
   unicode-range: U+0020, U+002C, U+002E, U+0041-005A, U+0061-007A, U+00A0;
 }
 
-/* In @theme, not :root: Tailwind v4 only makes utilities (text-blue,
-   border-red, bg-pink, font-swash) from theme variables. The swash set
-   (ss01) stays off: in the italic file its L is empty. */
-@theme {
+:root {
   --font-serif: "Seina", serif;
   --font-swash: "Seina", serif;
+  --font-swash--font-feature-settings: "ss01";
   --color-red: #ff4d00;
   --color-blue: #007bff;
   --color-pink: #ff88e2;
