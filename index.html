@@ -3,73 +3,302 @@
 <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./src/favicon.svg" />
+    <link rel="apple-touch-icon" href="./src/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lydia</title>
+    <title>Lydia Krifka-Dobes</title>
+    <meta name="description" content="Lydia Krifka-Dobes: real-time instruments for the voice and for gesture. MIT Music Technology and Computation, HAI-Res Lab." />
     <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
     <main class="font-serif text-2xl/8 md:text-4xl/13">
         <div class="relative w-full h-screen flex items-center">
-            <img class="absolute w-full h-full object-cover" src="./src/images/_DSC6046.JPG" srcset="
-            ./src/images/_DSC6046.JPG 1024w,
-            ./src/images/_DSC6046.JPG 1920w
-          " sizes="50vw" alt="Lydia Krifka-Dobes" />
-            <h1 class="text-white italic relative z-10 px-4 md:px-8 py-5 font-swash antialiased text-5xl md:text-7xl">
-                Lydia
-            </h1>
+            <img class="absolute w-full h-full object-cover" src="./src/images/hero-2560.jpg" srcset="
+            ./src/images/hero-1280.jpg 1280w,
+            ./src/images/hero-2560.jpg 2560w
+          " sizes="100vw" alt="Light on dark water" />
+            <div class="relative z-10 px-4 md:px-8 py-5 text-white antialiased">
+                <h1 class="italic font-swash text-5xl md:text-7xl">
+                    Lydia
+                </h1>
+                <p class="mt-2 text-lg md:text-xl opacity-80 text-shadow-lg"><em>lyd</em> (Danish): sound</p>
+                <p class="mt-4 text-xl md:text-2xl text-shadow-lg">Voice, gesture and real-time instruments<br />MIT Music Technology · HAI-Res Lab, CSAIL</p>
+            </div>
         </div>
         <div class="p-4 md:p-8">
             <div class="[&_a]:hover:italic">
                 <div class="space-y-4 md:space-y-6 pb-10 mb-10 border-b-10 border-red">
                     <p>
-                        Lydia Krifka-Dobes is a researcher, sound artist and computer musician who actively investigates the
-                        alternative creativity of computational intelligence in sound. Through autonomous musical
-                        systems that interact and improvise with human collaborators in multichannel contexts, she
-                        explores how human and machine perceptions diverge, shaping distinct artistic interpretations
-                        and
-                        decisions. Her ongoing research is taking place in Sound & Music Computation at Music Technology
-                        Group Barcelona where she
-                        works on Systems & Multimedia architect with C++ / Vulkan / DSP / Concurrency.
+                        Lydia Krifka-Dobes is a sound artist, violinist and researcher who builds real-time instruments
+                        for the voice and for gesture. She is a master's student in Music Technology and Computation at
+                        MIT and a research assistant in Anna Huang's Human-AI Resonance Lab (CSAIL), working on wearable
+                        sensing for expressive control of pitch in speech and singing. Her research aims to give people
+                        who have lost their laryngeal function an expressive voice again, steered by the gestures that
+                        already go with speech.
                     </p>
                     <p>
-                        Her current artistic interests are centered around computer music and noise, through algorithmic
-                        composition, live coding, and sound installation, exploring musicality in noise within the
-                        concepts of music, information, and systems.
+                        Before MIT she studied Sound and Music Computing at the Music Technology Group (UPF Barcelona)
+                        and Sonology at the Royal Conservatory in The Hague. She writes her instruments in C++ on
+                        MayaFlux (Vulkan, DSP, lock-free concurrency) and contributes modules and features to it. Her
+                        artistic work spans multichannel installation, live coding, noise and improvisation with
+                        dancers.
                     </p>
                 </div>
             </div>
-            
+
+            <!-- RECENT WORK (2026) -->
+            <div class="pb-10 mb-10 border-b-10 border-red">
+                <h2 class="mb-20 italic">Recent Work</h2>
+                <div class="[&_a]:hover:italic space-y-24">
+
+                    <!-- FDTD AEROPHONE -->
+                    <section class="space-y-6">
+                        <img class="w-full" src="./src/images/projects/aerophone-spectrogram.jpg" loading="lazy"
+                            alt="Spectrogram of the aerophone's output while one fader at a time moves: blowing, bore length, reed pressure, lip and breath noise" />
+                        <p class="text-xl md:text-2xl opacity-70">2026 · physical model and playable instrument · C++23, MayaFlux · MIT 21M.589</p>
+                        <h4 class="font-bold">FDTD AEROPHONE</h4>
+                        <p>
+                            A clarinet-like reed on a cylindrical tube, simulated sample by sample at 48 kHz with
+                            finite differences and played live. Nothing is recorded or stored. Every sample, the air
+                            flow and pressure along the bore are advanced on a grid, the wall losses are solved
+                            implicitly, the reed and the mouth are coupled by a small Newton solve, and the open end
+                            radiates through a lumped impedance after Bilbao and Chick. Change the bore length while
+                            it sounds and the tube is regridded under the note, so the pitch glides instead of
+                            restarting.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-6 items-start">
+                            <video class="w-full" controls playsinline preload="none"
+                                poster="./src/media/aerophone-demo.jpg" src="./src/media/aerophone-demo.mp4"></video>
+                            <div class="space-y-6">
+                                <img class="w-full" src="./src/images/projects/aerophone-one-note.jpg" loading="lazy"
+                                    alt="Three periods of the radiated pressure and the levels of harmonics 1 to 12 of one note at 142 Hz" />
+                                <p class="text-xl md:text-2xl opacity-70">
+                                    Left: thirty seconds of the instrument, with sound. The window shows the pressure
+                                    along the bore and harmonics H1 to H8 over the last five seconds while the faders
+                                    move. Above: one note at 142 Hz; odd harmonics strong, even ones weak.
+                                </p>
+                            </div>
+                        </div>
+                        <p>
+                            Six faders set blowing pressure, reed closing pressure, bore length, breath noise, lip
+                            pressure and gain. A second window couples two bores at an adjustable interval and folds
+                            them through a Chebyshev waveshaper, a first route toward multiphonics. Measured from the
+                            output, the pitch follows the quarter-wave formula c/4(L + 0.6133a) within 0.3 Hz between
+                            0.3 m and 1.2 m, odd harmonics stay within about 1 dB of the fundamental while even ones sit
+                            27 to 37 dB below, as in a clarinet, and the note dies below about half the reed closing
+                            pressure. One bore with its windows takes about 12% of one laptop core.
+                        </p>
+                        <p>
+                            The solver itself lives in MayaFlux: I specified it and its acceptance tests in
+                            <a href="https://github.com/MayaFlux/MayaFlux/issues/187" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">issue #187</a>,
+                            with my own reed-tube prototype as the reference, and MayaFlux's DuctNetwork now implements
+                            it. A team project for MIT 21M.589 with Eugene Umlor and Matthew Taylor, whose part is an
+                            FPGA version; mine is the real-time instrument. Next: breath input, so the mouth pressure
+                            comes from the player instead of a fader.
+                        </p>
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://github.com/kdlydia/FDTD-Aerophone" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Code</a>
+                            <a href="https://github.com/kdlydia/FDTD-Aerophone/blob/main/docs/walkthrough.mp4" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Walkthrough video</a>
+                            <a href="https://github.com/kdlydia/FDTD-Aerophone/blob/main/docs/model.md" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">The model</a>
+                            <a href="https://github.com/MayaFlux/MayaFlux/issues/187" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Solver spec (#187)</a>
+                        </p>
+                    </section>
+
+                    <!-- TUNING ATTENTION IN THE TUNNELS -->
+                    <section class="space-y-6">
+                        <img class="w-full" src="./src/images/projects/tunnels-slit.jpg" loading="lazy"
+                            alt="A corridor in MIT's tunnels with a red door, split diagonally between two walks" />
+                        <p class="text-xl md:text-2xl opacity-70">2026 · pen-played video piece · drawing tablet, C++, GLSL, MayaFlux</p>
+                        <h4 class="font-bold">TUNING ATTENTION IN THE TUNNELS</h4>
+                        <p>
+                            Two walks through MIT's tunnels, played with a drawing tablet. The footage advances only
+                            while the pen moves. Each walk keeps its last few seconds on the GPU, twelve layers of
+                            recorded time, each at its own delay and speed, are mixed pixel by pixel in one fragment
+                            shader, and each walk's sound plays at the speed of the hand, backwards too.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-6 items-start">
+                            <img class="w-full" src="./src/images/projects/tunnels-colour.jpg" loading="lazy"
+                                alt="The tunnel footage with its colour channels pulled apart into green, yellow and violet rays" />
+                            <img class="w-full" src="./src/images/projects/tunnels-fold.jpg" loading="lazy"
+                                alt="A white tunnel corridor folded into rays around one point" />
+                        </div>
+                        <p class="text-xl md:text-2xl opacity-70">
+                            Top: a line through the pen, at the angle of its lean, splits the screen between the two
+                            walks, older the further from the line. Left: fast strokes pull the colour channels apart.
+                            Right: tight curves fold the picture into a kaleidoscope around the pen.
+                        </p>
+                        <p>
+                            Pressure pushes the picture into the past and tilt smears it along the pen's lean. The
+                            picture starts grey: colour comes back only through calm, sustained movement (midtones
+                            first, then edges, then the footage's own colour) and drains within seconds of rushing.
+                            There are no buttons and no one-to-one mappings; what a gesture does depends on how the
+                            hand has been moving.
+                        </p>
+                        <video class="w-full" controls playsinline preload="none"
+                            poster="./src/media/tunnels-v11.jpg" src="./src/media/tunnels-v11.mp4"></video>
+                        <p class="text-xl md:text-2xl opacity-70">
+                            Version 11, played with the pen, with sound.
+                        </p>
+                        <p>
+                            Eleven versions so far, each kept and logged. Since version 10, rushing never takes you
+                            through the tunnels faster than they were walked: it slows the walk and fades its sound,
+                            brings in clashing copies of the walks and blurs the picture outward from the pen, and all
+                            of it clears within seconds of calm. Version 11 notices habits. Where you draw, which way
+                            you move, how hard you press and how you lean each grow familiar over about a minute, and
+                            a worn habit answers quieter, greyer and calmer until you do something new. Habits fade
+                            over about four minutes and carry over to the next player.
+                        </p>
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://github.com/kdlydia/tuning-attention-game/tree/tunnel-v11/tunnel_colour" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Code (version 11)</a>
+                            <a href="https://github.com/kdlydia/tuning-attention-game/blob/tunnel-v11/tunnel_colour/VERSIONS.md" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">All versions</a>
+                            <a href="https://github.com/kdlydia/tuning-attention-game/blob/main/docs/videos/tunnel-chimera-take-2.mp4" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">First version (video)</a>
+                        </p>
+                    </section>
+
+                    <!-- LIBERATED RINGS -->
+                    <section class="space-y-6">
+                        <p class="text-xl md:text-2xl opacity-70">2026– · wearable instrument for the voice · Responsive Environments, MIT Media Lab · NIME 2027, in preparation</p>
+                        <h4 class="font-bold">LIBERATED RINGS</h4>
+                        <p>
+                            With Cédric Honnet and Don Derek Haddad. Low-cost smart rings run Cédric's open LibRing
+                            firmware, so each ring reports its motion, touches and the signal strength to the other
+                            rings. Together with the MindCube, a handheld sensing cube from the same group, they steer
+                            a voice. My part is the voice side: the mappings, the synthesis, and the software that
+                            brings the Bluetooth sensors into MayaFlux. It is the first prototype toward my research on
+                            gesture-controlled prosody for people who have lost their laryngeal function.
+                        </p>
+                        <p>
+                            What runs today: one ring, read straight into MayaFlux over Bluetooth LE about eleven times
+                            a second, plays DAS-DING, my voice program on MayaFlux and VocalTractLab, in nine modes. In
+                            one, tilt sets the pitch of a buzz on a bone-conduction speaker held to the throat (110 to
+                            330 Hz) and a touch voices it, like an electrolarynx. In another, tilt shapes a live vocal
+                            tract of 44 sections: tongue front and back, mouth open and closed, lips round. Others paint
+                            vowel glyphs that are sung as syllables, give a line to sing against, or place the
+                            program's answers around the listener's head.
+                        </p>
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://github.com/kdlydia/DAS-DING" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">DAS-DING (code)</a>
+                            <a href="https://github.com/mitmedialab/LibRing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">LibRing firmware</a>
+                            <a href="https://github.com/kdlydia/mf_blelink" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_blelink</a>
+                        </p>
+                    </section>
+
+                    <!-- HAI-RES -->
+                    <section class="space-y-6">
+                        <p class="text-xl md:text-2xl opacity-70">2026– · research assistant with Anna Huang · Human-AI Resonance Lab, MIT CSAIL</p>
+                        <h4 class="font-bold">FORMANT ÉTUDES</h4>
+                        <p>
+                            Personalised etudes for singers that bring out vowel formants and the differences between
+                            voices, inspired by overtone singing, and wearable sensing with bone-conduction pitch
+                            feedback to support intonation. The first tool is Formant: it follows the first three
+                            formants of a voice from the microphone (linear prediction), shows them on a vowel chart
+                            whose dot can follow the voice or be dragged to play a resonator, and draws the waveform and
+                            formant tracks.
+                        </p>
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://github.com/kdlydia/Formant" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Formant</a>
+                            <a href="https://github.com/kdlydia/mf_formant" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_formant</a>
+                        </p>
+                    </section>
+
+                    <!-- MAYAFLUX -->
+                    <section class="space-y-6">
+                        <p class="text-xl md:text-2xl opacity-70">2026 · open source · C++20/23, Vulkan</p>
+                        <h4 class="font-bold">MODULES AND FEATURES FOR MAYAFLUX</h4>
+                        <p>
+                            MayaFlux is the C++ framework I build my instruments on: sound, graphics, GPU compute and
+                            input in one process. Three of my pull requests are merged into it: keyboard focus set from
+                            code in its Forma UI
+                            (<a href="https://github.com/MayaFlux/MayaFlux/pull/193" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">#193</a>),
+                            depth formats as sampled textures, for depth cameras
+                            (<a href="https://github.com/MayaFlux/MayaFlux/pull/195" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">#195</a>),
+                            and 16-bit camera frames uploaded in their own format
+                            (<a href="https://github.com/MayaFlux/MayaFlux/pull/201" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">#201</a>),
+                            each with tests merged into its
+                            <a href="https://github.com/MayaFlux/mayaflux-tests/pulls?q=is%3Apr+author%3Akdlydia" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">test suite</a>.
+                            The eleven issues I have filed, feature requests and bug reports, are all closed as
+                            completed, among them the FDTD duct solver
+                            (<a href="https://github.com/MayaFlux/MayaFlux/issues/187" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">#187</a>),
+                            HID input by usage
+                            (<a href="https://github.com/MayaFlux/MayaFlux/issues/191" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">#191</a>),
+                            the model node tree
+                            (<a href="https://github.com/MayaFlux/MayaFlux/issues/189" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">#189</a>)
+                            and parts of its recorded-scene playback
+                            (<a href="https://github.com/MayaFlux/MayaFlux/issues/197" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">#197</a>).
+                        </p>
+                        <p>
+                            I also write community modules for it, listed in its
+                            <a href="https://github.com/MayaFlux/community-sources-registry" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">module registry</a>:
+                        </p>
+                        <ul class="list-disc pl-8 space-y-2">
+                            <li><a href="https://github.com/kdlydia/mf_voicegen" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_voicegen</a>: speech synthesis on MayaFlux's GPU tensor kernels; reads PyTorch checkpoints without Python and runs the Vocos vocoder on the GPU</li>
+                            <li><a href="https://github.com/kdlydia/mf_vocalic" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_vocalic</a>: records a voice and splits it into vowel and consonant streams with speech networks on the GPU, then loops them</li>
+                            <li><a href="https://github.com/kdlydia/mf_follow" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_follow</a>: envelope following, formant tracking, a voice gate, a glottal source and a 44-section waveguide vocal tract</li>
+                            <li><a href="https://github.com/kdlydia/mf_blelink" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_blelink</a>: Bluetooth LE sensors as serial links through BlueZ, with WitMotion IMUs</li>
+                            <li><a href="https://github.com/kdlydia/mf_kinect" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_kinect</a>: the first Kinect's depth and colour as a MayaFlux camera, through libfreenect</li>
+                            <li><a href="https://github.com/kdlydia/mf_gamepads" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_gamepads</a>: DualShock 4, DualSense, Switch Pro, Joy-Con and Xbox pads read from raw HID reports, with the same named controls</li>
+                        </ul>
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://github.com/MayaFlux/MayaFlux/pulls?q=is%3Apr+author%3Akdlydia" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">My pull requests</a>
+                            <a href="https://github.com/MayaFlux/MayaFlux/issues?q=is%3Aissue+author%3Akdlydia" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">My issues</a>
+                        </p>
+                    </section>
+
+                    <!-- BEYOND ORTHOGRAPHY -->
+                    <section class="space-y-6">
+                        <p class="text-xl md:text-2xl opacity-70">2026 · master's thesis · Music Technology Group, UPF Barcelona</p>
+                        <h4 class="font-bold">BEYOND ORTHOGRAPHY</h4>
+                        <p>
+                            <em>Capturing the Finer Aspects of Spoken Language by Automated Speech Recognition.</em>
+                            A method that extracts prosody from speech and condenses it into a symbolic representation,
+                            toward livelier subtitles that carry prosody for deaf and hard-of-hearing viewers. The
+                            analysis runs in SpeechPrint: transcription, forced alignment and symbolic prosody labels
+                            into a Praat TextGrid, with five pitch trackers to compare side by side.
+                        </p>
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://github.com/kdlydia/speechprint" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">SpeechPrint</a>
+                        </p>
+                    </section>
+                </div>
+            </div>
+
             <!-- EDUCATION SECTION -->
             <div class="pb-10 mb-10 border-b-10 border-red">
                 <h2 class="mb-20 italic">Education</h2>
                 <div class="[&_a]:hover:italic space-y-8">
                     <div>
+                        <p class="font-bold">Massachusetts Institute of Technology (MIT), Cambridge, MA</p>
+                        <p>MASc, Music Technology and Computation | Sep 2026 – May 2027</p>
+                        <p class="mt-3">Research assistant in the Human-AI Resonance Lab (CSAIL) with Prof. Anna Huang</p>
+                    </div>
+                    <div>
                         <p class="font-bold">Universitat Pompeu Fabra (UPF), Barcelona, Spain</p>
-                        <p>M.Eng. Sound and Music Computing | 2025–2026</p>
-                        <p class="mt-3">Music Technology Group with Prof. Xavier Serra</p>
+                        <p>Master in Sound and Music Computing | 2025–2026</p>
+                        <p class="mt-3">Music Technology Group with Lonce Wyse (lab directed by Prof. Xavier Serra)</p>
+                        <p class="mt-3"><strong>Master's Thesis:</strong> Beyond Orthography: Capturing the Finer Aspects of Spoken Language by Automated Speech Recognition (2026)</p>
                         <p class="mt-3"><strong>Coursework:</strong></p>
                         <ul class="list-disc pl-8 space-y-2">
                             <li>Music Generation with Neural Networks</li>
                             <li>Machine Learning for Audio</li>
-                            <li>Music Information Retrieval</li>
+                            <li>Music Information Retrieval; group project: NMF audio mosaicing, a reimplementation of <em>Let It Bee</em> (Driedger et al., ISMIR 2015) extended for speech (<a href="https://github.com/kdlydia/nmf-audio-mosaicing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">code</a>)</li>
+                            <li>Generative AI for Music; project: a similarity engine for symbolic music, with 49 features per score, clustering and UMAP (<a href="https://github.com/kdlydia/symbolic-music-similarity" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">code</a>)</li>
                         </ul>
                     </div>
                     <div>
                         <p class="font-bold">Institute of Sonology, The Hague, Netherlands</p>
-                        <p>B.Mus., Sonology (Computer Music) | 2020-2025</p>
+                        <p>B.Mus., Sonology (Computer Music) | 2019–2025</p>
                         <p class="mt-3"><strong>Key Courses:</strong></p>
                         <ul class="list-disc pl-8 space-y-2">
-                            <li>Signal Processing - Analysis & Resynthesis, Physical Modeling, Convolution, Transformation algorithms</li>
-                            <li>Musical Controllers - Analog electronics, controller & interface design, sensor data extraction and manipulation</li>
-                            <li>Sound and Space - WaveField Synthesis, cultural and philosophical theories of space</li>
+                            <li>Signal Processing: analysis and resynthesis, physical modelling, convolution, transformation algorithms</li>
+                            <li>Musical Controllers: analog electronics, controller and interface design, sensor data extraction and manipulation</li>
+                            <li>Sound and Space: Wave Field Synthesis, cultural and philosophical theories of space</li>
                         </ul>
                         <p class="mt-3"><strong>Research:</strong> Interdisciplinary contextualization of electronic music: Study of interactive media improvisation, developing C++ libraries for gesture tracking and synthesis algorithms</p>
                         <p class="mt-3"><strong>Bachelor's Thesis:</strong> Wandering the Sounds of Languages (2025)</p>
                     </div>
                     <div>
                         <p class="font-bold">Conservatory Olomouc, Olomouc, Czechia</p>
-                        <p>B.A. (Honours) Music and Sound | 2014–2017</p>
-                        <p class="mt-3">Sound Spatialization Research (thesis), Sound Engineering, Studio techniques, Mixing & Mastering, Composition for moving image, Library music, Gregorian Chant, Violin performance</p>
+                        <p>Exchange year, Music and Sound | 2017</p>
+                        <p class="mt-3">Sound spatialization, sound engineering, studio techniques, mixing and mastering, composition for moving image, Gregorian chant, violin performance</p>
                     </div>
                 </div>
             </div>
@@ -79,31 +308,33 @@
                 <h2 class="mb-20 italic">Experience</h2>
                 <div class="[&_a]:hover:italic space-y-8">
                     <div>
-                        <p class="font-bold">La Biennale di Venezia Musica, Selected Artist</p>
-                        <p>Venice, Italy | 2023</p>
-                        <p class="mt-3"><em>Wandering the Piano:</em> 16-channel ambisonic installation</p>
+                        <p class="font-bold">Human-AI Resonance (HAI-Res) Lab, MIT CSAIL, Cambridge, MA</p>
+                        <p>Research Assistant with Prof. Anna Huang | Sep 2026 – present</p>
                         <ul class="list-disc pl-8 space-y-2 mt-3">
-                            <li>Exploring piano mechanics through 64 infrared sensors and K-means clustering of 10,000 piano samples</li>
-                            <li>Premiered under curator Lucia Ronchetti</li>
-                            <li>Supervision: Miller Puckette, Gerfried Stocker (Ars Electronica)</li>
+                            <li>Building wearable sensing for expressive control over pitch in speech and singing, with bone-conduction pitch feedback to support singers' intonation</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-bold">Kleine Dorfschule Lassaner Winkel (democratic school), Lassan, Germany</p>
+                        <p>EdTech | Aug – Nov 2026</p>
+                        <ul class="list-disc pl-8 space-y-2 mt-3">
+                            <li>Interactive games teaching logic and risk literacy to students from pre-K to grade 5</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-bold">La Biennale di Venezia Musica, Selected Artist, Venice, Italy</p>
+                        <p><em>Wandering the Piano</em>: 16-channel ambisonic installation | Jan – Oct 2023</p>
+                        <ul class="list-disc pl-8 space-y-2 mt-3">
+                            <li>Exploring piano mechanics through 64 infrared sensors and K-means clustering of 10,000 short piano samples (1–10 s each)</li>
+                            <li>Premiered under curator Lucia Ronchetti; supervision: Miller Puckette, Gerfried Stocker (Ars Electronica)</li>
                         </ul>
                     </div>
                     <div>
                         <p class="font-bold">Leibniz-Centre General Linguistics, Berlin, Germany</p>
-                        <p>Research Intern with Prof. Dr. Marzena Żygis | 2023–2025</p>
+                        <p>Research Intern with Prof. Dr. Marzena <span class="zdot">Ż</span>ygis | Jan 2023 – Jun 2025</p>
                         <ul class="list-disc pl-8 space-y-2 mt-3">
-                            <li>Contributed to ATTIT project on implicit and explicit attitudes toward foreign language accents in German-Polish contexts</li>
-                            <li>Analyzed whispered speech acoustics and facial expressions using spectral analysis</li>
-                            <li>Developed multi-threaded real-time processing pipeline using C++ and OpenCV for facial movement analysis</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p class="font-bold">Max Planck Institute for Human Development, Berlin, Germany</p>
-                        <p>Research Assistant with Prof. Dr. Gerd Gigerenzer | 2018</p>
-                        <ul class="list-disc pl-8 space-y-2 mt-3">
-                            <li>Built sonification and data visualization pipelines for risk education for the public</li>
-                            <li>Developed statistical analysis tools using openFrameworks for interactive data exploration of false positives</li>
-                            <li>Edited campaign project for high school statistics education</li>
+                            <li>Contributed to the ATTIT project on implicit and explicit attitudes toward foreign language accents in German-Polish contexts</li>
+                            <li>Annotated hand and face gestures in recorded speech; contributed to research on whispered speech</li>
                         </ul>
                     </div>
                     <div>
@@ -115,8 +346,21 @@
                         </ul>
                     </div>
                     <div>
+                        <p class="font-bold">Royal Academy of Art (KABK), The Hague, Netherlands</p>
+                        <p>Teaching Assistant, FabLab and debugging support | Feb 2022 – Apr 2023</p>
+                    </div>
+                    <div>
+                        <p class="font-bold">Max Planck Institute for Human Development, Berlin, Germany</p>
+                        <p>Research Assistant with Prof. Dr. Gerd Gigerenzer | Mar – Jun 2018</p>
+                        <ul class="list-disc pl-8 space-y-2 mt-3">
+                            <li>Built sonification and data visualization pipelines for K-12 risk education</li>
+                            <li>Developed statistical analysis tools using openFrameworks for interactive data exploration of false positives</li>
+                            <li>Edited campaign project for high school statistics education</li>
+                        </ul>
+                    </div>
+                    <div>
                         <p class="font-bold">Ableton, Berlin, Germany</p>
-                        <p>Marketing Intern | 2018</p>
+                        <p>Marketing Intern | Mar – May 2018</p>
                         <ul class="list-disc pl-8 space-y-2 mt-3">
                             <li>Created interactive audiovisual media content for marketing and outreach team</li>
                             <li>Using Blender and layering of short microsounds from recording sessions with DJs</li>
@@ -130,31 +374,40 @@
                 <h2 class="mb-20 italic">Programming & Technical Work</h2>
                 <div class="[&_a]:hover:italic space-y-8">
                     <div>
+                        <p class="font-bold">Input for MayaFlux</p>
+                        <ul class="list-disc pl-8 space-y-2">
+                            <li>Bluetooth game controllers read from raw HID reports (<a href="https://github.com/kdlydia/mf_gamepads" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_gamepads</a>)</li>
+                            <li>Bluetooth LE sensors through BlueZ: IMUs and smart rings (<a href="https://github.com/kdlydia/mf_blelink" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_blelink</a>)</li>
+                            <li>Kinect depth and colour (<a href="https://github.com/kdlydia/mf_kinect" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">mf_kinect</a>); pen tilt and pressure from drawing tablets</li>
+                        </ul>
+                    </div>
+                    <div>
                         <p class="font-bold">Gesture Tracking Library</p>
                         <ul class="list-disc pl-8 space-y-2">
                             <li>Writing libraries in C++ to recognize and manipulate artistic gestures</li>
-                            <li>Working with gesture controllers such as Kinect, LeapMotion and Sketch tablet</li>
-                            <li>Used Kernel convolution (OpenCV) to detect edges, corners, defined features and optical flow</li>
+                            <li>Working with gesture controllers such as Kinect, Leap Motion and drawing tablets</li>
+                            <li>Kernel convolution (OpenCV) to detect edges, corners, defined features and optical flow</li>
                             <li>Algorithms to translate data into different domains (sound to animation)</li>
                         </ul>
                     </div>
                     <div>
                         <p class="font-bold">Audio Analysis</p>
                         <ul class="list-disc pl-8 space-y-2">
-                            <li>Detect audio features: Frequency centroids, busyness, silences</li>
-                            <li>Spectral components: formants, melodic spectrum, Vowel extraction and Fourier resynthesis</li>
+                            <li>Detect audio features: frequency centroids, busyness, silences</li>
+                            <li>Spectral components: formants, melodic spectrum, vowel extraction and Fourier resynthesis</li>
                             <li>Merging features from different audio files into one</li>
-                            <li>Wave shaping using custom dynamic-stochastic-synthesis</li>
+                            <li>Wave shaping using custom dynamic stochastic synthesis</li>
                         </ul>
                     </div>
                     <div>
                         <p class="font-bold">Open Source Contributions</p>
                         <ul class="list-disc pl-8 space-y-2">
+                            <li>MayaFlux: three merged pull requests and eleven issues (see above)</li>
                             <li>PRs to Neovim plugins</li>
-                            <li>PRs to Tree Sitter</li>
-                            <li>Bug tracking in AURs</li>
-                            <li>PD Externals</li>
-                            <li>OpenFrameworks addons for working with Threaded Features</li>
+                            <li>PRs to Tree-sitter</li>
+                            <li>Bug tracking in the AUR</li>
+                            <li>Pure Data externals</li>
+                            <li>openFrameworks addons for working with threaded features</li>
                         </ul>
                     </div>
                 </div>
@@ -165,20 +418,21 @@
                 <h2 class="mb-20 italic">Teaching & Workshops</h2>
                 <div class="[&_a]:hover:italic space-y-8">
                     <div>
-                        <p class="font-bold">Curiosity Club Barcelona, Spain</p>
+                        <p class="font-bold">Curiosity Club, Barcelona, Spain</p>
                         <p>Workshop, Sound & Space Workshop Series | 2025</p>
                         <ul class="list-disc pl-8 space-y-2 mt-3">
-                            <li>Intensive spatial audio training including acousmatrix, soundspace theory, microphone techniques</li>
+                            <li>Spatial audio training including acousmatics, soundspace theory and microphone techniques</li>
                             <li>My experience working with analog synthesizers, extended range violin, electroacoustic ensembles</li>
                         </ul>
+                        <p class="mt-3"><a href="https://drive.google.com/file/d/1vGRY1WvET-BQ5aUWXFRIiF_Gnoe2gxvC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Workshop material</a></p>
                     </div>
                     <div>
                         <p class="font-bold">Jugend Hackt, Berlin, Germany</p>
                         <p>Youth Technology Mentor | 2018–present</p>
                         <ul class="list-disc pl-8 space-y-2 mt-3">
-                            <li>Mentoring young technologists (ages 12-18) in creative coding, electronics, sound design</li>
+                            <li>Mentoring young technologists (ages 12–18) in creative coding, electronics, sound design</li>
                             <li>Workshop topics: Arduino, live coding, real-time video AI, generative art</li>
-                            <li>Organized a generative art hackathon: first underground youth hackathon in Berlin with 365 signups, 80 mentorship submissions</li>
+                            <li>Organized Berlin's first underground youth generative-art hackathon (250 signups, 80 mentorship submissions)</li>
                             <li>Led Real-time Video AI/AR Workshop: monthly workshops on Generative AI live streaming platform</li>
                             <li>Mentored Twinthesizer workshop: real-time tweet sentiment sonification</li>
                         </ul>
@@ -188,8 +442,8 @@
                         <p>Workshop Supervisor, Common Sound Minifestival | 2019</p>
                         <ul class="list-disc pl-8 space-y-2 mt-3">
                             <li>Micro-festival for 15+ young artists; Production Assistant</li>
-                            <li>Helped curate 1-week residency exploring transcultural performance and hybrid opera forms</li>
-                            <li>Parametric Point Cloud Modeling with LeapMotion for performance</li>
+                            <li>Helped curate a one-week residency exploring transcultural performance and hybrid opera forms</li>
+                            <li>Parametric point cloud modelling with Leap Motion for performance</li>
                         </ul>
                     </div>
                     <div>
@@ -207,19 +461,20 @@
             <div class="pb-10 mb-10 border-b-10 border-blue">
                 <h2 class="mb-20 italic">Selected Artist & Awards</h2>
                 <div class="[&_a]:hover:italic space-y-4">
+                    <p>Selected Artist, Choreographic Coding Lab (CCL), Royal Ballet and Opera, London, UK | 2026</p>
+                    <p>Selected, MIT Arts Startup Incubator, Cambridge, MA | 2026</p>
                     <p>Audio Developer Conference Diversity Scholarship, Bristol, UK | 2025</p>
                     <p>
                         <strong>La Biennale di Venezia Musica, Selected Artist</strong><br />
                         Venice, Italy | 2023<br />
-                        Selected as youngest artist of the festival (Biennale Musica sector). Awarded artistic residency to produce installation <em>Wandering the Piano</em>, which premiered under curator Lucia Ronchetti with supervision by Miller Puckette and Gerfried Stocker (Ars Electronica)
+                        Youngest artist selected for Biennale Musica, one of ten composers and performers awarded a production residency. <em>Wandering the Piano</em> premiered under curator Lucia Ronchetti with supervision by Miller Puckette and Gerfried Stocker (Ars Electronica)
                     </p>
                     <p>Excellence Scholarship (€15,000), The Hague, NL | 2022</p>
-                    <p>First Prize, German National Composition Competition, Berlin, DE | 2021</p>
-                    <p>First Prize, Bundeswettbewerb Jugend Komponiert, Schloss Weikersheim, DE</p>
+                    <p>Federal Prize Winner, Jugend komponiert (German National Composition Competition), DE | 2021</p>
                     <p>Scholarship, School for Poetic Computation (Workshop: CW&T), NYC/online | 2019</p>
                     <p>MIT Media Lab's Hackathon Arts Participant, Cambridge, MA | 2019</p>
+                    <p>First Prize, Jugend forscht: Musik (Landesmusikrat Berlin), microtonal pitch perception | 2019</p>
                     <p>First Prize, Jugend Hackt Hackathon, Berlin, DE | 2018</p>
-                    <p>Regional Winner, Jugend forscht Research Competition, Berlin, DE | 2018</p>
                     <p>WWDC Scholarship Recipient, Cupertino, CA | 2016</p>
                 </div>
             </div>
@@ -228,6 +483,10 @@
             <div class="pb-10 mb-10 border-b-10 border-blue">
                 <h2 class="mb-20 italic">Volunteer Work</h2>
                 <div class="[&_a]:hover:italic space-y-4">
+                    <p>
+                        <strong>Conference Volunteer</strong><br />
+                        IEEE ICASSP, CppCon, DAFx, DCASE, CCC, FOSDEM | 2026
+                    </p>
                     <p>
                         <strong>Conference on the Future of Europe</strong><br />
                         Citizen Panelist | Strasbourg, Florence, Brussels | 2021–2022<br />
@@ -244,393 +503,347 @@
             <!-- SELECTED ARTSCIENCE PROJECTS -->
             <div class="pb-10 mb-10 border-b-10 border-red">
                 <h2 class="mb-20 italic">Selected ArtScience Projects</h2>
-                <div class="[&_a]:hover:italic space-y-10">
-                    
+                <div class="[&_a]:hover:italic space-y-16">
+
                     <!-- WANDERING THE PIANO -->
-                    <section>
-                        <h4 class="font-bold mb-2">WANDERING THE PIANO</h4>
-                        <p class="mb-3">
-                            <strong>La Biennale di Venezia Musica (IT)</strong><br />
-                            Sound installation / Multichannel spatial performance (16-channel) | 2023
+                    <section class="space-y-3">
+                        <h4 class="font-bold">WANDERING THE PIANO (IT)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">La Biennale di Venezia Musica · sound installation / multichannel spatial performance (16-channel) · 2023</p>
+                        <p>
+                            In 2023 I was the youngest artist selected for Biennale Musica, one of ten composers and
+                            performers awarded a production residency. <em>Wandering the Piano</em> premiered at the
+                            Biennale Musica di Venezia 2023 under the curation of Lucia Ronchetti and under supervision
+                            of Miller Smith Puckette, Gerfried Stocker (Artistic Director, Ars Electronica) and Ali
+                            Nikrang (Ars Electronica Futurelab). The installation explored the spatial and mechanical
+                            memory of the piano through fragmented motifs, prepared strings, and resonant responses to
+                            movement, creating a dialogue between performer and instrument. It rests on a curated
+                            dataset of more than 10,000 piano samples (1–10 s each) and eight spatial maps of 64 sounds
+                            each.
                         </p>
-                        <p class="mb-3">
-                            In 2023 (JAN-OCT), I was selected as the youngest artist of the festival (Biennale Musica sector). Along with nine other composers, performers, and musicians, I was awarded an artistic residency to produce my installation <em>Wandering the Piano</em>, which premiered at the Biennale Musica di Venezia 2023 under the curation of Lucia Ronchetti and under supervision of Prof. Dr. Miller Smith Puckette, Prof. Dr Gerfried Stocker (Ars Electronica), and Ali Nikrang (Ars Electronica, Future Lab).
-                        </p>
-                        <p class="mb-3">
-                            The installation explored the spatial and mechanical memory of the piano through fragmented motifs, prepared strings, and resonant responses to movement, creating a dialogue between performer and instrument.
-                        </p>
-                        <p class="mb-3">
-                            There are (2) main components of this installation:
-                        </p>
-                        <ul class="list-disc pl-8 mb-3">
-                            <li>Creation and curation of a large dataset of >10,000 sound files</li>
-                            <li>Creation of 8 spatial maps (soundscapes) with 64 sounds each</li>
-                        </ul>
-                        <p class="mb-3">
-                            YouTube: Amateur film:<br />
-                            <a href="https://www.youtube.com/watch?v=dts4YQDgXVw" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://www.youtube.com/watch?v=dts4YQDgXVw
-                            </a>
-                        </p>
-                        <p class="mb-3">
-                            La Biennale Website:<br />
-                            <a href="https://www.labiennale.org/en/music/2023/music-performances/lydia-krifka-dobes-wandering-piano" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://www.labiennale.org/en/music/2023/music-performances/lydia-krifka-dobes-wandering-piano
-                            </a>
-                        </p>
-                        <p class="mb-3">
-                            Version 1 Code:<br />
-                            <a href="https://drive.google.com/file/d/1ZiyisKzEQCcyZq-QzN87tD2KZLJCkB4w/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1ZiyisKzEQCcyZq-QzN87tD2KZLJCkB4w/view?usp=sharing
-                            </a>
+                        <img class="w-full bg-white" src="./src/images/projects/wandering-piano-patch.png" loading="lazy"
+                            alt="Pure Data patch: two sample libraries, block switches, a 64-voice spatialiser clone and a 64-channel output" />
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://www.youtube.com/watch?v=dts4YQDgXVw" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Video</a>
+                            <a href="https://www.labiennale.org/en/music/2023/music-performances/lydia-krifka-dobes-wandering-piano" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">La Biennale</a>
                         </p>
                     </section>
 
                     <!-- 01001100.mov -->
-                    <section>
-                        <h4 class="font-bold mb-2">01001100.mov (DE)</h4>
-                        <p class="mb-3">
-                            Composition for choreography (Extended-range violin + dance) | 12′15 | 2022–2023
+                    <section class="space-y-3">
+                        <h4 class="font-bold">01001100.mov (DE)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Composition for choreography (extended-range violin + dance) · 12′15 · 2022–2023</p>
+                        <p>
+                            Developed with choreographer Adithi in 2022–2023, the piece examines everyday gestures:
+                            their physical range and the emotions they carry. The music, for extended-range violin with
+                            freeze pedal and convolution, alternates between running parallel to the dance and
+                            accompanying it. Constantly varying tempos, artificial harmonics overlapped by microtones,
+                            unsynced counterpoint and multiphonics are some of the concepts used for sound. The dance
+                            explores gestures not just as artistic elements but to query the cultural space and its
+                            practices.
                         </p>
-                        <p class="mb-3">
-                            In 2022 & 2023 I collaborated with contemporary dancer and choreographer Adithi. The work focuses on exploring everyday gestures, both the extent and the emotions evoked by them. Music for the piece is parallel in places to the dance and accompanying in certain places. Music for this piece is composed on extended range violin, freeze pedal and convolution. Constantly varying tempos, artificial harmonics overlapped by microtones, unsync counterpoint, and multi-phonics are some of the concepts used for sound. Dance explores gestures not just as artistic elements but to query the cultural space and its practices.
-                        </p>
-                        <p class="mb-3">
-                            Watch:<br />
-                            <a href="https://drive.google.com/file/d/1x_MiH9oyBDrd1CgKFSBVRZ6jyVJOHbrN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1x_MiH9oyBDrd1CgKFSBVRZ6jyVJOHbrN/view?usp=sharing
-                            </a>
-                        </p>
+                        <p><a href="https://drive.google.com/file/d/18K2FwCXsOjlBA7oZNKpGIA6F-Iorbd5Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Watch</a></p>
                     </section>
 
                     <!-- WANDERING THE SOUNDS OF LANGUAGES -->
-                    <section>
-                        <h4 class="font-bold mb-2">WANDERING THE SOUNDS OF LANGUAGES (NL)</h4>
-                        <p class="mb-3">
-                            Interactive sound/language installation + Website interface / research concert | 17′00 (looped installation) | 2025
+                    <section class="space-y-3">
+                        <h4 class="font-bold">WANDERING THE SOUNDS OF LANGUAGES (NL)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Interactive sound/language installation + website interface / research concert · 17′00 (looped installation) · 2025</p>
+                        <p>
+                            The project has two parts: curating and analysing recordings of Aesop's fable in 22
+                            typologically diverse languages, and a collective, utterance-by-utterance retelling of the
+                            story as an installation and website. Drawing on my multilingual background, from growing
+                            up trilingual to encountering the languages of Vanuatu, I explore how the diversity of
+                            spoken language becomes audible in its acoustic realization. I work with recordings of the
+                            same text, a fable by Aesop, which appeals to many cultures and carries great significance
+                            in the face of language endangerment.
                         </p>
-                        <p class="mb-3">
-                            There are two main components to this research: (1) Curation and analysis of recordings of Aesop's fable in 22 highly diverse languages and (2) Collective retelling of the story for an installation or a website on utterance level.
+                        <p>
+                            A lecture-concert extended the thesis, combining field recordings of the fable across 22
+                            languages with live phonetic sonification. Audience members interacted with an interface
+                            displaying parallel speech gestures as spatial sound fields. An open audiovisual dataset
+                            of endangered-language recordings will follow in 2026.
                         </p>
-                        <p class="mb-3">
-                            Drawing from my experience with different languages, from growing up trilingual to encountering the languages of Vanuatu, I explore ways to appreciate the variety of spoken languages in their acoustic realization. I work with recordings of the same text, a fable by Aesop, which appeals to many cultures and carries great significance in the face of language endangerment.
-                        </p>
-                        <p class="mb-3">
-                            A concert-research presentation expanding on my thesis project, combining field recordings of Aesop's Fable across 22 languages with live phonetic sonification. Audience members interacted with an interface displaying parallel speech gestures as spatial sound fields.
-                        </p>
-                        <p class="mb-3">
-                            Presentation at Sonology for documentation:<br />
-                            <a href="https://drive.google.com/file/d/1fa5kiLGAkGCzdIe28EKIosv3bViizRPG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1fa5kiLGAkGCzdIe28EKIosv3bViizRPG/view?usp=sharing
-                            </a>
-                        </p>
-                        <p class="mb-3">
-                            Bachelors language research - Sounds of Languages Thesis (2025, Institute of Sonology):<br />
-                            <a href="https://drive.google.com/drive/folders/1joZ3wgK0aZhOOPxlf1VOXy2Jzwor2NzW?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/drive/folders/1joZ3wgK0aZhOOPxlf1VOXy2Jzwor2NzW?usp=sharing
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- GAME OF LIFE :: QUICKSEND -->
-                    <section>
-                        <h4 class="font-bold mb-2">GAME OF LIFE :: QUICKSEND (NL)</h4>
-                        <p class="mb-3">
-                            192-channel (Wave Field Synthesis System) live coding | 2023
-                        </p>
-                        <p class="mb-3">
-                            Quicksend is a live-coded performance presented in the Wave Field Synthesis (WFS) system by Game of Life Foundation. The system consists of 192 loudspeakers to create an immersive virtual acoustic environment. Quicksend utilises an audio feedback algorithm in search of the border between noise and tone.
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://drive.google.com/file/d/1LDQzC0rMrPm64let7l0-QBrbv5VqpNFkKYL6RqoXVFk/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Presentation at Sonology</a>
+                            <a href="https://drive.google.com/drive/folders/1joZ3wgK0aZhOOPxlf1VOXy2Jzwor2NzW?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Bachelor's thesis</a>
                         </p>
                     </section>
 
                     <!-- GAME OF LIFE :: ZUNGENTANZ -->
-                    <section>
-                        <h4 class="font-bold mb-2">GAME OF LIFE :: ZUNGENTANZ (NL)</h4>
-                        <p class="mb-3">
-                            192-channel (Wave Field Synthesis System) fixed media | 6′ | 2025
+                    <section class="space-y-3">
+                        <h4 class="font-bold">GAME OF LIFE :: ZUNGENTANZ (NL)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">192-channel Wave Field Synthesis, fixed media · 6′00 · 2025</p>
+                        <p>
+                            Showcased at the Game of Life Festival as part of the Institute of Sonology's featured
+                            presentations. The piece maps vowel positions to physical coordinates in the Wave Field
+                            Synthesis array, extending the micro-choreographies of speech articulation and the resonant
+                            acoustics of the oral cavity. It places the listener, virtually, inside a speaker's mouth,
+                            making audible how much movement speech involves. Working from the vowel quadrilateral,
+                            which describes tongue position (i: high, front; u: high, back; a: low, central), I assign
+                            each vowel a virtual point in space. The material comes from an ML-based analysis of more
+                            than 8,300 syllables from 21 endangered languages, and the result reflects how widely
+                            languages differ, from two to around 25 vowels.
                         </p>
-                        <p class="mb-3">
-                            Showcased at the Game of Life Festival as part of the Institute of Sonology's featured presentations. Zungentanz (6′): The three main components of this Fixed Media piece: Spatial mapping of vowel positions to physical coordinates using Wave Field Synthesis, extending micro-choreographies of speech articulation and the mechanics of resonant acoustic memory within the oral cavity.
-                        </p>
-                        <p class="mb-3">
-                            The idea of this project is to virtually place the listener inside the oral cavity of a speaker to appreciate the complexity of movement while we speak. In particular, I observe the vowels in the so-called vowel quadrant that identifies the position of the tongue (e.g. i: high, front, u: high, back, a: low, central) and map them to virtual points in space using Wave Field Analysis.
-                        </p>
-                        <p class="mb-3">
-                            Game of Life Festival:<br />
-                            <a href="https://www.koncon.nl/en/events/wave-field-synthesis-festival-2" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://www.koncon.nl/en/events/wave-field-synthesis-festival-2
-                            </a>
-                        </p>
+                        <p><a href="https://gameoflife.nl/posts/concerts/2025-05-31-WFS%20Festival%20Registration/" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Game of Life Festival</a></p>
                     </section>
 
-                    <!-- DOOM SCROLLING -->
-                    <section>
-                        <h4 class="font-bold mb-2">DOOM SCROLLING</h4>
-                        <p class="mb-3">
-                            AI-driven performance exploring algorithmic identity through real-time Instagram Reels sampling | 2023
-                        </p>
-                    </section>
-
-                    <!-- UNERHÖRT UNDERGROUND PERFORMANCE -->
-                    <section>
-                        <h4 class="font-bold mb-2">UNERHÖRT UNDERGROUND PERFORMANCE</h4>
-                        <p class="mb-3">
-                            Cellular automata-based autonomous musical system with Butoh dancers | 2025
-                        </p>
-                    </section>
-
-                    <!-- MOTHER TONGUES -->
-                    <section>
-                        <h4 class="font-bold mb-2">MOTHER TONGUES</h4>
-                        <p class="mb-3">
-                            Generative visualization of language extinction through genetic algorithms | 2023
-                        </p>
-                    </section>
-
-                    <!-- CONTOUR & FEATURE TRACKER -->
-                    <section>
-                        <h4 class="font-bold mb-2">CONTOUR & FEATURE TRACKER</h4>
-                        <p class="mb-3">
-                            Real-time computer vision code for performance (openFrameworks / C++) | Ongoing | 2024+
-                        </p>
-                        <p class="mb-3">
-                            This is a reference implementation of my ongoing work with openCV API. Once complete it will be released both as a standalone library and openFrameworks add-on. I am using the contour-finder algorithm (using kernel convolution techniques such as Sobel + Canny edge-detection, etc.) to recognize contours from a moving image. Using Shi-Tomasi Algorithm to define and extract features that can be selectively synthesized to form newer shapes or animated to form distortions within the contours. All processing is done parallelly using POCO thread library.
-                        </p>
-                        <p class="mb-3">
-                            The library has enhanced corner detection algorithms.
-                        </p>
-                        <p class="mb-3">
-                            Link:<br />
-                            <a href="https://drive.google.com/file/d/1q4zcMNuZxJoQuw66Dk-iLk3RGtpPGJFw" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1q4zcMNuZxJoQuw66Dk-iLk3RGtpPGJFw
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- DYNAMIC STOCHASTIC SYNTHESIS -->
-                    <section>
-                        <h4 class="font-bold mb-2">DYNAMIC STOCHASTIC SYNTHESIS</h4>
-                        <p class="mb-3">
-                            Algorithmic composition code / C++ sound engine | 2022
-                        </p>
-                        <p class="mb-3">
-                            This library reimplements Xenakis and Sergio Luque's dynamic stochastic synthesis algorithm in C++ using openFrameworks. Combined with my formants-detection tool, this system recognizes vowels and extends them algorithmically, creating a method for exploring phonetic diversity through computational means. The project will be used in my upcoming exhibition at the Humboldt-Forum, demonstrating the practical application of my research in linguistic sonification.
-                        </p>
-                    </section>
-
-                    <!-- PATTERNS FOR C++ -->
-                    <section>
-                        <h4 class="font-bold mb-2">PATTERNS FOR C++</h4>
-                        <p class="mb-3">
-                            Threaded pattern synthesis library (C++) | Continuous development | 2024
-                        </p>
-                        <p class="mb-3">
-                            I have been writing multi-threaded classes for C++ to mimic Patterns UGens from SuperCollider. As of now, calling (threaded) libraries with either user-defined functions/lambdas for patterns or using any of the member pattern functions have been implemented.
-                        </p>
-                        <p class="mb-3">
-                            Threaded patterns:<br />
-                            <a href="https://drive.google.com/file/d/1E2ptHYe2DnNCncTwB-Xw2yHH-KCmNpXz" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1E2ptHYe2DnNCncTwB-Xw2yHH-KCmNpXz
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- TRACKING COLLECTION -->
-                    <section>
-                        <h4 class="font-bold mb-2">TRACKING COLLECTION</h4>
-                        <p class="mb-3">
-                            Gesture-tracking research code (C++, Kinect / POCO Threads) | 2023
-                        </p>
-                        <p class="mb-3">
-                            Below is a list of C++ projects (eventually turned into classes) I am writing as part of my gesture-tracking library for my Second year sonology project at the Institute of Sonology. One of the libraries shows how I create new parametric relationships from Kinect data (example: The rotation of the knee with the speed of hand movement to form a single vector). Another library shows using derivatives and statistical information from mouse movement to form new animations on screen. It also has a first draft of a granular synthesis (credit Aaron Anderson) to be used in my upcoming performance with a dancer at the WaveField Synthesis festival. This is the primary basis library for the gesture recognition phase of the work.
-                        </p>
-                        <p class="mb-3">
-                            Gesture derivatives:<br />
-                            <a href="https://drive.google.com/file/d/12MRekXJbVFOT4LYniq2w0cPhMErhMKm1" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/12MRekXJbVFOT4LYniq2w0cPhMErhMKm1
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- REALTIME PROCESSING SHOWCASE -->
-                    <section>
-                        <h4 class="font-bold mb-2">REALTIME PROCESSING SHOWCASE (NL)</h4>
-                        <p class="mb-3">
-                            Multichannel audiovisual improvisation (24-channel audio + real-time processing sensor data) | The Hague, NL | 2023
-                        </p>
-                        <p class="mb-3">
-                            Experimental presentation exploring the relationship between motion, data, and sound in multi-channel setups using the PinePhone Pro (Linux open source bio Phone). The showcase featured algorithmically triggered visual and sonic elements derived from dancer gesture capture using in-house gesture tracking libraries. The whole sound palette was produced from simple granular synthesis of a sine wave and 1 sample only, where the main transformations are: (1) A sequenced Ring Modulator (2) an FFT freezer, (3) a FFT bin shifter, and (4) a buffer scanner.
-                        </p>
-                        <p class="mb-3">
-                            Listen:<br />
-                            <a href="https://drive.google.com/file/d/12MRekXJbVFOT4LYniq2w0cPhMErhMKm1" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/12MRekXJbVFOT4LYniq2w0cPhMErhMKm1
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- WORKING WITH ANALOG SYNTH -->
-                    <section>
-                        <h4 class="font-bold mb-2">WORKING WITH ANALOG SYNTH (DE)</h4>
-                        <p class="mb-3">
-                            Analog modular synthesis + violin improvisation | 2019
-                        </p>
-                        <p class="mb-3">
-                            My first introduction to synthesizers was through the Berlin DIY community who assembled a comprehensive Eurorack synthesizer setup in Berlin. We started experimenting in 2017 with improvised performance sessions in various underground DIY festivals, culminating with a composition based on "Gagaku" japanese tradition. This piece concentrates on aspects of Gagaku such as its timbral and spectral richness, its openness in rhythm, its minimalism, and chiefly the different tuning systems.
-                        </p>
-                        <p class="mb-3">
-                            Listen:<br />
-                            <a href="https://soundcloud.com/grunfeld/impressions-of-gagaku-1" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://soundcloud.com/grunfeld/impressions-of-gagaku-1
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- DEUTSCHE OPER – COMMON SOUND -->
-                    <section>
-                        <h4 class="font-bold mb-2">DEUTSCHE OPER – COMMON SOUND (DE)</h4>
-                        <p class="mb-3">
-                            Micro-festival curation / live intermedia performance | Residency 4 weeks | Berlin, DE | 2019
-                        </p>
-                        <p class="mb-3">
-                            Co-Curation of Micro-festival curated and co-produced as part of Common Sound at the Tischlerei, Deutsche Oper Berlin. The laboratory brought together young artists, composers, and performers from diverse backgrounds to experiment across sound, gesture, and stage media, culminating in a series of curated interdisciplinary performances with public workshops.
-                        </p>
-                        <p class="mb-3">
-                            Link:<br />
-                            <a href="https://www.youtube.com/watch?v=lfs_h92yqp0" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://www.youtube.com/watch?v=lfs_h92yqp0
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- TRXXXTER – HARMONICA CONCERTO -->
-                    <section>
-                        <h4 class="font-bold mb-2">TRXXXTER – HARMONICA CONCERTO (DE)</h4>
-                        <p class="mb-3">
-                            DJ set / radio broadcast with live sampling | 42′15 | Berlin, DE | 2025
-                        </p>
-                        <p class="mb-3">
-                            DJ-set installation and live radio project fusing generative sampling with manipulated harmonica recordings. The performance transformed field textures into cyclical layers through granular processing, creating a hybrid between DJ practice, sound collage, and live coding. Broadcast as part of the Trxxxter Radio Performance Series.
-                        </p>
-                    </section>
-
-                    <!-- HISTORY SAMPLING USING SHADERS -->
-                    <section>
-                        <h4 class="font-bold mb-2">HISTORY SAMPLING USING SHADERS</h4>
-                        <p class="mb-3">
-                            GPU shader image sampler / Interactive visual system | 2024
-                        </p>
-                        <p class="mb-3">
-                            This library collects texture samples either from input video or a collection of images. In this implementation, it uses the distance between mouse position and pixel in shaders to sample different textures coordinated from the supplied Deque of history to interpolate and form new display images. In its next iteration, it will use gestures from LeapMotion instead of mouse positions.
-                        </p>
-                        <p class="mb-3">
-                            Documentation:<br />
-                            <a href="https://drive.google.com/file/d/1FlVGGDN7CJEbVuAKrvC_UC0MTw05ZC9L/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1FlVGGDN7CJEbVuAKrvC_UC0MTw05ZC9L/view?usp=sharing
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- OUTFLUX -->
-                    <section>
-                        <h4 class="font-bold mb-2">OUTFLUX (NL)</h4>
-                        <p class="mb-3">
-                            Live trio (FFT cross synthesis + violin + phone apps) | 2019
-                        </p>
-                        <p class="mb-3">
-                            A live improvisation trio featured me on violin and electronics, Tristan Beutter on smartphone apps and FFT cross synthesis via Max/MSP and Wacom tablet. The central concept behind the trio is the conceptual and literal exchange of ideas. Sound output from each member is sent to every other member in order to be processed or tweaked live.
-                        </p>
-                        <p class="mb-3">
-                            Listen adblock module:<br />
-                            <a href="https://soundcloud.com/grunfeld/adblock-module/s-d45w5" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://soundcloud.com/grunfeld/adblock-module/s-d45w5
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- BERLIN ERRORISTS -->
-                    <section>
-                        <h4 class="font-bold mb-2">BERLIN ERRORISTS (DE)</h4>
-                        <p class="mb-3">
-                            Electroacoustic improvisation / Hybrid analog-digital ensemble | 2022
-                        </p>
-                        <p class="mb-3">
-                            An improvisers collective was formed by me in Berlin to create a mix of traditional instruments, everyday objects with contact mics, one analog synthesizer (Eurorack), some programming languages, and manipulated playback of field recordings. The live improvisation consisted of acoustic violin, PureData, vibrating plates, bowed clothes string, a Eurorack synth, and clarinet. The final performance consisted of manipulation of field recordings and samples from the field recording as an impulse response for violin convolution.
-                        </p>
-                        <p class="mb-3">
-                            Listen:<br />
-                            <a href="https://drive.google.com/file/d/1Uxy_Kuni0GCXwKlaoPpm9RE0PZNkH5YK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1Uxy_Kuni0GCXwKlaoPpm9RE0PZNkH5YK/view?usp=sharing
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- SOUND & SPACE WORKSHOP -->
-                    <section>
-                        <h4 class="font-bold mb-2">SOUND & SPACE WORKSHOP at Curiosity Club (ES)</h4>
-                        <p class="mb-3">
-                            Workshop | Barcelona | 2025
-                        </p>
-                        <p class="mb-3">
-                            Comprehensive workshop series exploring the materiality and spatiality of sound through multiple sessions at Sound and Music Computing Masters (Curiosity Club: acousmatrix (field recordings and Islamic adhan compositions), sound & space (12-channel dodecaphonic systems), philosophical investigations of sound's nature, n-channel reverb implementations, microphone techniques (coincident and spaced pairs), hybrid spatial approaches combining Chladni figures and Harry Partch's tuning systems, and Japanese concepts of onkyō (sound + resonance).
-                        </p>
-                        <p class="mb-3">
-                            Material:<br />
-                            <a href="https://drive.google.com/file/d/1vGRY1WvET-BQ5aUWXFRIiF_Gnoe2gxvC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1vGRY1WvET-BQ5aUWXFRIiF_Gnoe2gxvC/view?usp=sharing
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- STOCHASTIC TENDENCIES -->
-                    <section>
-                        <h4 class="font-bold mb-2">STOCHASTIC TENDENCIES</h4>
-                        <p class="mb-3">
-                            Analogue studio generative composition (Institute of Sonology) | 2021
-                        </p>
-                        <p class="mb-3">
-                            The principal concept behind this composition is Tendency Masks. Tendency mask is a method of containing, enveloping, or masking stochastic processes or events into organized tendencies. Each of these parameters has an element of chance. Pitch/frequency is generated by binary scaling white noise in 8 division bands, the sum of which modulates the frequency of a function generator. The random texture is created by multiplying the function generator output with a controlled random pulse generator. The phrasing is generated by four random envelope generators, summed using a mixing amplifier, the levels on the mixing amplifier determining a variety of phrases. Developed in the analogue studio that continues the tradition of the former Philips electronic music studio.
-                        </p>
-                        <p class="mb-3">
-                            Listen:<br />
-                            <a href="https://drive.google.com/file/d/1CgmbqdDxICZjfjskqgHLoF4SJi_pC4P6" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1CgmbqdDxICZjfjskqgHLoF4SJi_pC4P6
-                            </a>
-                        </p>
-                    </section>
-
-                    <!-- CATEGORICAL PERCEPTION OF MICROTONALITY -->
-                    <section>
-                        <h4 class="font-bold mb-2">CATEGORICAL PERCEPTION OF MICROTONALITY (DE)</h4>
-                        <p class="mb-3">
-                            Research paper / Psychoacoustics study | 2018
-                        </p>
-                        <p class="mb-3">
-                            There are four main components to this research study: Survey of historical approaches to microtonality from multiple traditions. Experimental investigation of tone perception across diverse backgrounds. Creation of an empirical study of categorical boundaries in microtonal discrimination. This project investigates the perception of microtonal intervals in music, examining both historical approaches and contemporary applications.
-                        </p>
-                        <p class="mb-3">
-                            Research paper:<br />
-                            <a href="https://drive.google.com/file/d/1oCCvuNM_dlYrX42v_MkD9c2fg3nHulHV" target="_blank" rel="noopener noreferrer" class="text-blue font-bold shadow-lg">
-                                https://drive.google.com/file/d/1oCCvuNM_dlYrX42v_MkD9c2fg3nHulHV
-                            </a>
+                    <!-- GAME OF LIFE :: QUICKSEND -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">GAME OF LIFE :: QUICKSEND (NL)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">192-channel Wave Field Synthesis, live coding · 11′38 · 2023</p>
+                        <p>
+                            A live-coded performance in the Wave Field Synthesis system of the Game of Life Foundation,
+                            192 loudspeakers that create an immersive virtual acoustic environment. Quicksend uses an
+                            audio feedback algorithm in search of the border between noise and tone.
                         </p>
                     </section>
 
                     <!-- UNERHÖRT -->
-                    <section>
-                        <h4 class="font-bold mb-2">UNERHÖRT (TBA)</h4>
-                        <p class="mb-3">
-                            4-channel live | 20′ | 2026 | Experiment (Dance) & Fixed Media
+                    <section class="space-y-3">
+                        <h4 class="font-bold">UNERHÖRT</h4>
+                        <p class="text-xl md:text-2xl opacity-70">4-channel live / experiment (dance) & fixed media · 20′ · 2025–2026</p>
+                        <p>
+                            Machines reflect the desire for control, embodying our expectations of the 'other,' which
+                            often results in imbalanced power dynamics centered around ourselves. While we are confined
+                            to our own perspectives, could there still be ways to genuinely listen to others?
                         </p>
-                        <p class="mb-3">
-                            Machines reflect the desire for control, embodying our expectations of the 'other,' which often results in imbalanced power dynamics centered around ourselves. While we are confined to our own perspectives, could there still be ways to genuinely listen to others? Is there something worth exploring in the potential intersections?
+                        <p>
+                            I explore several multidisciplinary approaches encompassing sound art, computer software
+                            development and improvisational movement. The fear of computers outperforming humans stems
+                            from the prioritisation of 'human-like AI', which tends to overlook the fundamental
+                            differences between humans and machines; generative output is often judged solely through
+                            the lens of our own aesthetics. This work emphasizes experimentation and collaboration
+                            rather than control. Developed with contemporary dancers and underground choreographers, it
+                            stages an improvised dialogue between human and machine. An underground performance in 2025
+                            set a cellular-automata-based autonomous musical system against Butoh dancers.
                         </p>
-                        <p class="mb-3">
-                            I explore several multidisciplinary approaches encompassing sound art, computer software development and improvisational movement. In recent years, the use of AI in creative productions has become increasingly common, raising existential questions about humanity, particularly regarding the possibility of computers outperforming humans. The fear stems from the prioritisation of 'human-like AI' development, which tends to overlook the fundamental differences between humans and machines. In the context of generative AI, its creative output is often evaluated solely through the lens of our aesthetics.
+                        <p><a href="https://drive.google.com/drive/folders/12B5-dCJKzf_WvWteHaybdtkplvJnXpDX?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Listen</a></p>
+                    </section>
+
+                    <!-- DOOM SCROLLING -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">DOOM SCROLLING</h4>
+                        <p class="text-xl md:text-2xl opacity-70">AI-driven performance · 2023</p>
+                        <p>Exploring algorithmic identity through real-time sampling of Instagram Reels.</p>
+                    </section>
+
+                    <!-- MOTHER TONGUES -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">MOTHER TONGUES</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Generative visuals / media art project · 2023</p>
+                        <p>
+                            "By 2100, more than half of the 7,000-plus languages spoken on Earth, many of them not yet
+                            recorded, may disappear." (David Harrison) Each word is drawn from a genetic pool and
+                            generated through three operators: persistence, variation and transformation. Every
+                            generation shapes the next, and the evolution converges on the phrase "Mother Tongues". The
+                            genealogy stands for the irreplaceable traits and prototypes of cultures with different
+                            languages.
                         </p>
-                        <p class="mb-3">
-                            In this work I emphasize the dynamics of experimentation and collaboration rather than control in human-machine relationships. Through experiments with contemporary dancers and underground choreographers, it seeks to present an improvisational dialogue between human and machine, exploring the intersection of sound, computation, and dance.
+                        <div class="grid grid-cols-3 gap-3">
+                            <img class="w-full" src="./src/images/projects/mother-tongues-1.png" loading="lazy" alt="Generation screen on dark brown: the phrase 'MotDer aongae' after 5168 generations, with a zigzag genealogy" />
+                            <img class="w-full" src="./src/images/projects/mother-tongues-2.png" loading="lazy" alt="Generation screen on red: 'M|tWerLTo gue' after 387 generations" />
+                            <img class="w-full" src="./src/images/projects/mother-tongues-3.png" loading="lazy" alt="Generation screen on blue: '}othUr Tongue' after 358 generations" />
+                        </div>
+                    </section>
+
+                    <!-- CONTOUR & FEATURE TRACKER -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">CONTOUR & FEATURE TRACKER</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Real-time computer vision for performance (openFrameworks / C++) · 2021–ongoing</p>
+                        <p>
+                            A reference implementation of my ongoing work with the OpenCV API, to be released as a
+                            standalone library and an openFrameworks add-on. A contour finder (kernel convolution:
+                            Sobel and Canny edge detection) recognizes contours in a moving image, and the Shi-Tomasi
+                            algorithm extracts features that can be resynthesized into new shapes or animated as
+                            distortions within the contours. All processing runs in parallel on POCO threads, with
+                            corner detection expanded for my research on a movement artist and the inanimate objects
+                            around them.
                         </p>
+                        <p><a href="https://drive.google.com/drive/folders/11aUFKwTMZbS59nkxrPCBCOKMc6aeIgpt?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Code and material</a></p>
+                    </section>
+
+                    <!-- DYNAMIC STOCHASTIC SYNTHESIS -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">DYNAMIC STOCHASTIC SYNTHESIS</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Algorithmic composition / C++ sound engine · 2022</p>
+                        <p>
+                            Xenakis's and Sergio Luque's dynamic stochastic synthesis, reimplemented in C++ with
+                            openFrameworks. Combined with my formant detection, the system recognizes vowels and
+                            extends them algorithmically, a way to explore phonetic diversity through computation. It
+                            is meant for an exhibition in the Wave Field Synthesis room of the Humboldt Forum, Berlin.
+                        </p>
+                        <p><a href="https://drive.google.com/file/d/1JCbs8uqzfXg4icJ8X9AYZKvMWoCHSnLx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Code</a></p>
+                    </section>
+
+                    <!-- PATTERNS FOR C++ -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">PATTERNS FOR C++</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Threaded pattern synthesis library (C++) · 2024</p>
+                        <p>
+                            Multi-threaded C++ classes modelled on SuperCollider's Pattern library. Patterns can be
+                            driven by user-defined functions and lambdas or by built-in member pattern functions, each
+                            running on its own thread.
+                        </p>
+                        <p><a href="https://drive.google.com/drive/folders/11aUFKwTMZbS59nkxrPCBCOKMc6aeIgpt?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Code and material</a></p>
+                    </section>
+
+                    <!-- TRACKING COLLECTION -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">TRACKING COLLECTION</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Gesture-tracking research code (C++, Kinect / POCO threads) · 2023</p>
+                        <p>
+                            Three C++ projects, later refactored into classes, that make up my gesture-tracking
+                            library, begun as a second-year project at the Institute of Sonology. One derives new
+                            parametric relationships from Kinect data, for example knee rotation and hand speed
+                            combined into a single vector. Another uses derivatives and statistics of mouse movement to
+                            drive on-screen animation. The third is a first-draft granular synthesizer (after Aaron
+                            Anderson), written for a performance with a dancer at the Wave Field Synthesis Festival.
+                        </p>
+                        <p class="flex flex-wrap gap-x-10 gap-y-2">
+                            <a href="https://drive.google.com/file/d/15C0PJtJGYQCle5ddTWoO_uaYPTb-t7SA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Gesture derivatives</a>
+                            <a href="https://drive.google.com/file/d/1HUJugP2YPWSY60pL5Pvudnr73wiVPvjx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Kinect features</a>
+                            <a href="https://drive.google.com/file/d/1vDEJ9FY-J9nW2Lkn5Nc_ieRD9YAwqGgm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Granular Kinect</a>
+                        </p>
+                    </section>
+
+                    <!-- REALTIME PROCESSING SHOWCASE -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">REALTIME PROCESSING SHOWCASE (NL)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Multichannel audiovisual improvisation (24-channel audio + real-time sensor data) · The Hague · 2023</p>
+                        <p>
+                            An experimental presentation on motion, data and sound in multichannel setups, using the
+                            PinePhone Pro (an open-source Linux phone). Visual and sonic elements were triggered by a
+                            dancer's gestures, captured with my own gesture-tracking libraries. The whole sound palette
+                            comes from granular synthesis of a single sine wave and a single sample, transformed by a
+                            sequenced ring modulator, an FFT freezer, an FFT bin shifter and a buffer scanner, all
+                            mapped to a MIDI controller. The movements work as proof-of-concept études for audiovisual
+                            performance. Audience members controlled the granular engine from the PinePhone Pro, so the
+                            system sounds different every time it is played.
+                        </p>
+                        <p><a href="https://drive.google.com/drive/folders/11aUFKwTMZbS59nkxrPCBCOKMc6aeIgpt?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Listen</a></p>
+                    </section>
+
+                    <!-- HISTORY SAMPLING USING SHADERS -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">HISTORY SAMPLING USING SHADERS</h4>
+                        <p class="text-xl md:text-2xl opacity-70">GPU shader image sampler / interactive visual system · 2024</p>
+                        <p>
+                            A library that collects texture samples from input video or a set of images. The distance
+                            between the mouse and each pixel decides, in the shader, which textures from a history
+                            deque are sampled and blended into new images. The next version will use Leap Motion
+                            gestures instead of the mouse.
+                        </p>
+                        <p><a href="https://drive.google.com/file/d/1ujv5tKlLyfPq8c2-fQVhhm-auhMB2HCJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Code</a></p>
+                    </section>
+
+                    <!-- WORKING WITH ANALOG SYNTH -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">WORKING WITH ANALOG SYNTH (DE)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Analog modular synthesis + violin improvisation · 2019</p>
+                        <p>
+                            I came to synthesizers through a Berlin DIY community that had built a large shared
+                            Eurorack system. From 2017 we performed improvised sessions at underground DIY festivals,
+                            culminating in a composition based on the Japanese Gagaku tradition: its timbral and
+                            spectral richness, its openness in rhythm, its minimalism, and chiefly its tuning systems.
+                        </p>
+                        <p><a href="https://soundcloud.com/grunfeld/impressions-of-gagaku-1" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Listen (as Grünfeld)</a></p>
+                    </section>
+
+                    <!-- DEUTSCHE OPER – COMMON SOUND -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">DEUTSCHE OPER – COMMON SOUND (DE)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Micro-festival curation / live intermedia performance · Berlin · 2019</p>
+                        <p>
+                            Co-curated a micro-festival produced as part of Common Sound at the Tischlerei, Deutsche
+                            Oper Berlin. The lab brought together young artists, composers and performers from diverse
+                            backgrounds to experiment across sound, gesture and stage media, culminating in curated
+                            interdisciplinary performances with public workshops.
+                        </p>
+                        <p><a href="https://www.youtube.com/watch?v=lfs_h92yqp0" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Video</a></p>
+                    </section>
+
+                    <!-- TRXXXTER – HARMONICA CONCERTO -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">TRXXXTER – HARMONICA CONCERTO (DE)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">DJ set / radio broadcast with live sampling · 42′15 · Berlin · 2025</p>
+                        <p>
+                            A DJ-set installation and live radio project fusing generative sampling with manipulated
+                            harmonica recordings. Granular processing turned field textures into cyclical layers, a
+                            hybrid of sound collage and live coding. Broadcast in the Trxxxter Radio Performance Series.
+                        </p>
+                    </section>
+
+                    <!-- OUTFLUX -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">OUTFLUX (NL)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Live trio (FFT cross synthesis + violin + phone apps) · 2019</p>
+                        <p>
+                            A live improvisation trio with me on violin and electronics and Tristan Beutter on
+                            smartphone apps and FFT cross synthesis via Max/MSP and a Wacom tablet. The trio is built
+                            on exchange, both conceptual and literal: each player's output is routed to the others and
+                            processed live.
+                        </p>
+                        <p><a href="https://soundcloud.com/grunfeld/adblock-module/s-d45w5" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Listen: adblock module</a></p>
+                    </section>
+
+                    <!-- BERLIN ERRORISTS -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">BERLIN ERRORISTS (DE)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Electroacoustic improvisation / hybrid analog-digital ensemble · 2022</p>
+                        <p>
+                            I founded an improvisers' collective in Berlin to combine traditional instruments,
+                            contact-miked everyday objects, a Eurorack synthesizer, live code and manipulated field
+                            recordings: acoustic violin, Pure Data, vibrating plates, a bowed clothes string, Eurorack
+                            and clarinet. The final performance manipulated field recordings and used samples from them
+                            as impulse responses for violin convolution.
+                        </p>
+                        <p><a href="https://drive.google.com/drive/folders/11aUFKwTMZbS59nkxrPCBCOKMc6aeIgpt?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Listen</a></p>
+                    </section>
+
+                    <!-- SOUND & SPACE WORKSHOP -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">SOUND & SPACE WORKSHOP AT CURIOSITY CLUB (ES)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Workshop · Barcelona · 2025</p>
+                        <p>
+                            A workshop series on the materiality and spatiality of sound, taught to students of the
+                            Sound and Music Computing master's at UPF through Curiosity Club. Sessions covered
+                            acousmatics (field recordings and Islamic adhan compositions), sound and space (12-channel
+                            dodecaphonic systems), philosophical investigations of sound's nature, n-channel reverb,
+                            microphone techniques (coincident and spaced pairs), hybrid spatial approaches combining
+                            Chladni figures and Harry Partch's tuning systems, and the Japanese concept of onkyō (sound
+                            + resonance).
+                        </p>
+                        <p><a href="https://drive.google.com/file/d/1vGRY1WvET-BQ5aUWXFRIiF_Gnoe2gxvC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Material</a></p>
+                    </section>
+
+                    <!-- STOCHASTIC TENDENCIES -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">STOCHASTIC TENDENCIES</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Analogue studio generative composition (Institute of Sonology) · 2021</p>
+                        <p>
+                            The principal concept behind this composition is the tendency mask: a way of containing
+                            stochastic processes in organized tendencies. Pitch comes from binary-scaled white noise in
+                            eight bands, whose sum modulates the frequency of a function generator. The random texture
+                            is the function generator multiplied by a controlled random pulse generator, and the
+                            phrasing comes from four random envelope generators summed on a mixing amplifier, whose
+                            levels decide the phrases. Made in the analogue studio that continues the tradition of the
+                            former Philips electronic music studio.
+                        </p>
+                        <img class="w-full md:w-2/3 bg-white" src="./src/images/projects/stochastic-tendencies-patch.png" loading="lazy"
+                            alt="Patch diagram: white noise through a binary scaler and sample and hold sets a sine burst generator's frequency, multiplied with a dispersed cycle generator and shaped by a random envelope generator" />
+                        <p><a href="https://drive.google.com/file/d/1_h0nO3OBNSjQ4Hcu7L8NzevRH7I5TLro/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Listen</a></p>
+                    </section>
+
+                    <!-- CATEGORICAL PERCEPTION OF MICROTONALITY -->
+                    <section class="space-y-3">
+                        <h4 class="font-bold">CATEGORICAL PERCEPTION OF MICROTONALITY (DE)</h4>
+                        <p class="text-xl md:text-2xl opacity-70">Research paper / psychoacoustics study · 2018–2019</p>
+                        <p>
+                            A survey of historical approaches to microtonality across musical traditions, with a
+                            listening experiment on how people from different musical backgrounds perceive microtonal
+                            intervals, testing for categorical boundaries in microtonal discrimination.
+                        </p>
+                        <p><a href="https://drive.google.com/file/d/1A_lBPG0B0N7Z_s4IH15DOP8egxSBcD3s/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Research paper</a></p>
                     </section>
 
                 </div>
@@ -640,6 +853,9 @@
             <div class="pb-10 mb-10 border-b-10 border-lavender">
                 <h2 class="mb-20 italic">Selected Publications & Presentations</h2>
                 <div class="[&_a]:hover:italic space-y-4">
+                    <p>Haddad DD, Honnet C, Krifka-Dobes L. Liberated Rings: Low-Cost Smart Rings Reverse-Engineered into a Wearable Instrument for Expressive Voice. In preparation for NIME 2027.</p>
+                    <p>Krifka-Dobes L. Beyond Orthography: Capturing the Finer Aspects of Spoken Language by Automated Speech Recognition. Master's thesis, Universitat Pompeu Fabra (2026).</p>
+                    <p>Duhnev D, Jimenez M, Krifka-Dobes L. Can AI Lead Science? A Meta-Research Assessment of Autonomy, Reliability, and Impact Across Self-Driving Labs and 'AI Scientist' Pipelines. Meta Research Conference (MERE 2025), Universitat Pompeu Fabra, Barcelona.</p>
                     <p>Real-time Multi-threaded Facial Movement Analysis for Phonetic Research (forthcoming)</p>
                     <p>Bachelor's Thesis: Wandering the Sounds of Languages, Institute of Sonology (2025)</p>
                     <p>Music History of Microtonality Vol. 1, Self-published (2022)</p>
@@ -652,66 +868,50 @@
             <div class="pb-10 mb-10 border-b-10 border-blue">
                 <h2 class="mb-20 italic">Technical Skills</h2>
                 <div class="[&_a]:hover:italic space-y-4">
-                    <p><strong>Systems & Programming:</strong> C/C++20/23, Python, Linux (Arch/BSD), MacOS; Git, Docker</p>
-                    <p><strong>Music Tech:</strong> SuperCollider, Max/MSP, PureData, CSound; JUCE, Reaper, Ableton Live; Spatial Audio (IEM, WFSCollider); multichannel mixing, Praat, Ardour</p>
+                    <p><strong>Systems & Programming:</strong> C/C++20/23, Python, Linux (Arch/BSD), macOS; Git, Docker</p>
+                    <p><strong>Modelling & DSP:</strong> FDTD, implicit schemes, Newton solvers, pitch and formant analysis</p>
+                    <p><strong>Speech & Voice:</strong> Praat, VocalTractLab, gesture and prosody annotation</p>
+                    <p><strong>Music Tech:</strong> SuperCollider, Max/MSP, Pure Data, Csound; JUCE, Reaper, Ableton Live; spatial audio (IEM, WFSCollider); multichannel mixing, Ardour</p>
                     <p><strong>Graphics:</strong> Vulkan, OpenGL, GLSL/WebGL, OpenCL, Intel TBB, OpenCV</p>
-                    <p><strong>Machine Learning:</strong> PyTorch, librosa, HuggingFace Transformers</p>
-                    <p><strong>Hardware:</strong> Arduino, OSC/MIDI; Kinect/LeapMotion; KiCad/PCB; Fusion360; 3D printing; CNC</p>
-                    <p><strong>Languages:</strong> German, English, Czech</p>
+                    <p><strong>Machine Learning:</strong> PyTorch, librosa, Hugging Face Transformers</p>
+                    <p><strong>Hardware:</strong> Arduino, OSC/MIDI, Bluetooth LE; Kinect/Leap Motion; KiCad/PCB; Fusion 360; 3D printing; CNC</p>
+                    <p><strong>Performance:</strong> violin, extended vocal techniques</p>
+                    <p><strong>Languages:</strong> German, English, Czech (native); Spanish, French, Dutch (conversational)</p>
                 </div>
             </div>
 
-                    <!-- References Section -->
-        <div class="pb-20 mb-20 border-b-10 border-blue px-4 md:px-8">
-            <h3 class="mb-20 italic">References</h3>
-            <div class="[&_a]:hover:italic">
-                <div class="mb-20">
-                    <p><strong>Gerfried Stocker</strong><br>
-                        Ars Electronica, Artistic Director<br>
-                        <a href="https://arselectronica.au" target="_blank" rel="noopener noreferrer"
-                            class="text-lavender font-bold shadow-lg">
-                            Ars Electronica
-                        </a>
+            <!-- REFERENCES -->
+            <div class="pb-10 mb-10 border-b-10 border-blue">
+                <h2 class="mb-20 italic">References</h2>
+                <div class="[&_a]:hover:italic space-y-8">
+                    <p>
+                        <strong>Gerfried Stocker</strong><br />
+                        Artistic Director, <a href="https://ars.electronica.art" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Ars Electronica</a>
                     </p>
-                </div>
-                <div class="mb-20">
-                    <p><strong>Miller Smith Puckette</strong><br>
-                        <a href="https://www.mpuckette.ucsd" target="_blank" rel="noopener noreferrer"
-                            class="text-lavender font-bold shadow-lg">
-                            Miller Puckette
-                        </a>
+                    <p>
+                        <strong>Miller Puckette</strong><br />
+                        <a href="https://msp.ucsd.edu" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">UC San Diego</a>, creator of Max and Pure Data
                     </p>
-                </div>
-                <div class="mb-20">
-                    <strong>Richard Barrett</strong><br>
-                    Institute of Sonology, Composer, Lecturer, Performer<br>
-                    <a href="https://www.nts.live/shupsammy/episodes/upsammy-5th-september-2024" target="_blank"
-                        rel="noopener noreferrer" class="text-lavender font-bold shadow-lg">
-                        Richard Barrett
-                            </a>
-                        </p>
-                    </div>
+                    <p>
+                        <strong>Richard Barrett</strong><br />
+                        Composer, performer and professor, Institute of Sonology
+                    </p>
+                    <p>
+                        <strong>Marzena <span class="zdot">Ż</span>ygis</strong><br />
+                        Senior Researcher, <a href="https://www.leibniz-zas.de/en/" target="_blank" rel="noopener noreferrer" class="text-blue font-bold">Leibniz-Centre General Linguistics (ZAS)</a>
+                    </p>
                 </div>
             </div>
-<!-- CORRECT LINKS FOR YOUR INDEX.HTML -->
-<!-- Replace your current CV and Blog links section with this: -->
 
-<!-- CV AND BLOG LINKS SECTION -->
-<div class="pb-20 mb-20 border-b-10 border-red">
-    <div class="[&_a]:hover:italic space-y-6">
-        <p class="text-center md:text-left">
-            <a href="./cv.html" class="text-red font-bold text-3xl md:text-5xl">
-                View CV
-            </a>
-        </p>
-        <p class="text-center md:text-left">
-            <a href="./blog.html" class="text-red font-bold text-3xl md:text-5xl">
-                Visit Blog
-            </a>
-        </p>
-    </div>
-</div>
-            <div class="border-b-10 border-lavender mb-10"></div>
+            <!-- BLOG -->
+            <div class="pb-20 mb-20 border-b-10 border-red">
+                <div class="[&_a]:hover:italic">
+                    <p class="text-center md:text-left">
+                        <a href="./blog.html" class="text-red font-bold text-3xl md:text-5xl">Visit Blog</a>
+                    </p>
+                </div>
+            </div>
+
             <div
                 class="font-serif [&_a]:hover:not-italic md:grid md:grid-cols-2 md:gap-12 bg-pink p-10 rounded-2xl text-black antialiased mb-10">
                 <div class="flex flex-col justify-between mb-6 md:mb-0">
@@ -725,13 +925,11 @@
                         class="grid grid-cols-2 gap-12 [&_a]:hover:not-italic mt-10 pt-10 border-t-10 border-lavender mb-10">
                         <p class="font-swash italic">Lydia</p>
                         <div class="italic">
+                            <p><a href="mailto:lydiakd@mit.edu">MIT mail</a></p>
                             <p><a href="mailto:lydiakrifka@gmail.com">Mail</a></p>
-                            <p>
-                                <a href="https://soundcloud.com/errorist">Soundcloud</a>
-                            </p>
-                            <p>
-                                <a href="https://pastagang.bandcamp.com/">Bandcamp</a>
-                            </p>
+                            <p><a href="https://github.com/kdlydia">GitHub</a></p>
+                            <p><a href="https://soundcloud.com/errorist">Soundcloud</a></p>
+                            <p><a href="https://pastagang.bandcamp.com/">Bandcamp</a></p>
                             <p><a href="https://www.instagram.com/lydia.krifkadobes/">Instagram</a></p>
                         </div>
                     </div>

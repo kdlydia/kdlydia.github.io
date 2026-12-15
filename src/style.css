@@ -8,18 +8,45 @@
   src: url("./fonts/seina-regular.woff2") format("woff2");
 }
 
+/* The regular file's kerning pushes commas, full stops, colons and
+   semicolons away from most letters ("artist , violinist"). Taking them
+   from a face of their own stops that: kerning never crosses faces. */
+@font-face {
+  font-family: "Seina";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/seina-regular.woff2") format("woff2");
+  unicode-range: U+002C, U+002E, U+003A, U+003B;
+}
+
+/* The italic file only draws plain A-Z, a-z, comma and period: its digits,
+   accents and other punctuation are empty and showed as gaps. In italic text
+   those characters now come from the regular face. The italic file's rule
+   comes last so it wins for the characters it does draw. */
+@font-face {
+  font-family: "Seina";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/seina-regular.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "Seina";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
   src: url("./fonts/seina-italic.woff2") format("woff2");
+  unicode-range: U+0020, U+002C, U+002E, U+0041-005A, U+0061-007A, U+00A0;
 }
 
-:root {
+/* In @theme, not :root: Tailwind v4 only makes utilities (text-blue,
+   border-red, bg-pink, font-swash) from theme variables. The swash set
+   (ss01) stays off: in the italic file its L is empty. */
+@theme {
   --font-serif: "Seina", serif;
   --font-swash: "Seina", serif;
-  --font-swash--font-feature-settings: "ss01";
   --color-red: #ff4d00;
   --color-blue: #007bff;
   --color-pink: #ff88e2;
@@ -34,3 +61,21 @@ body {
 }
 
 
+
+/* The font's Ż has no dot; draw it. Use as <span class="zdot">Ż</span>. */
+.zdot {
+  position: relative;
+  display: inline-block;
+}
+
+.zdot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.04em;
+  width: 0.12em;
+  height: 0.12em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-45%);
+}
